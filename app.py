@@ -13,7 +13,84 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 
 os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")  
 st.set_page_config(page_title="📄 AI PDF Assistant", layout="wide")
-st.title("📄 AI PDF Assistant")
+
+st.markdown(
+    """
+    <style>
+    :root {
+        --ink: #e8eefc;
+        --muted: #9eacc7;
+        --surface: #111a2d;
+        --line: rgba(167, 187, 225, .15);
+        --accent: #73e0c1;
+    }
+    .stApp {
+        background:
+            radial-gradient(ellipse at 12% 0%, rgba(39, 93, 120, .25), transparent 38%),
+            #0a1020;
+        color: var(--ink);
+    }
+    [data-testid="stHeader"] { background: transparent; }
+    [data-testid="stAppViewContainer"] .main .block-container {
+        max-width: 1120px;
+        padding: 3rem 2rem 5rem;
+    }
+    .hero {
+        padding: 2rem 0 2.25rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 2rem;
+    }
+    .eyebrow {
+        color: var(--accent);
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+    .hero h1 {
+        color: var(--ink);
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        letter-spacing: -.055em;
+        line-height: 1.05;
+        margin: .8rem 0;
+    }
+    .hero p, .helper { color: var(--muted); }
+    [data-testid="stFileUploader"] section {
+        background: var(--surface);
+        border: 1px dashed rgba(115, 224, 193, .45);
+        border-radius: 18px;
+        padding: 1.2rem;
+    }
+    [data-testid="stTextInput"] input {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        min-height: 3rem;
+    }
+    [data-testid="stButton"] button {
+        background: var(--accent);
+        border: 0;
+        border-radius: 999px;
+        color: #08251f;
+        font-weight: 700;
+        min-height: 2.8rem;
+        padding: 0 1.5rem;
+    }
+    [data-testid="stChatMessage"] {
+        background: rgba(17, 26, 45, .8);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+    }
+    </style>
+    <div class="hero">
+        <div class="eyebrow">Your documents, understood</div>
+        <h1>Ask your PDF<br>anything.</h1>
+        <p>Drop in a document and get clear answers grounded in its contents.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 uploaded_file = st.file_uploader("Upload PDF", type="pdf")
 
@@ -73,7 +150,8 @@ Question:
     st.session_state.graph = builder.compile()
     st.session_state.chat_history = []
 
-question = st.text_input("Ask something:")
+st.markdown('<p class="helper">Start by adding a PDF, then ask a question about it.</p>', unsafe_allow_html=True)
+question = st.text_input("Your question", placeholder="What are the key takeaways?")
 
 if uploaded_file is None:
     st.warning("Please upload a PDF first 📄")
