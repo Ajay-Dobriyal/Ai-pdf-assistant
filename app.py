@@ -39,6 +39,11 @@ st.markdown(
         padding: 2rem 0 2.25rem;
         border-bottom: 1px solid var(--line);
         margin-bottom: 2rem;
+        animation: hero-enter .7s cubic-bezier(.2, .75, .25, 1) both;
+    }
+    @keyframes hero-enter {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
     }
     .eyebrow {
         color: var(--accent);
@@ -60,6 +65,12 @@ st.markdown(
         border: 1px dashed rgba(115, 224, 193, .45);
         border-radius: 18px;
         padding: 1.2rem;
+        transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    [data-testid="stFileUploader"] section:hover {
+        background: #152238;
+        border-color: var(--accent);
+        transform: translateY(-2px);
     }
     [data-testid="stTextInput"] input {
         background: var(--surface);
@@ -76,11 +87,26 @@ st.markdown(
         font-weight: 700;
         min-height: 2.8rem;
         padding: 0 1.5rem;
+        transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    [data-testid="stButton"] button:hover {
+        box-shadow: 0 10px 28px rgba(115, 224, 193, .2);
+        filter: brightness(1.05);
+        transform: translateY(-2px);
     }
     [data-testid="stChatMessage"] {
         background: rgba(17, 26, 45, .8);
         border: 1px solid var(--line);
         border-radius: 16px;
+        animation: hero-enter .35s ease both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
     }
     </style>
     <div class="hero">
